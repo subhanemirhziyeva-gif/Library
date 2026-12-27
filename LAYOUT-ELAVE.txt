@@ -1,0 +1,16 @@
+resources/views/layouts/app.blade.php faylında 4 kiçik dəyişiklik:
+
+A) <head> daxilində, app.css sətrinin altına:
+    <link rel="stylesheet" href="{{ asset('css/birge.css') }}">
+    <meta name="csrf-token" content="{{ csrf_token() }}">
+    <meta name="base-url" content="{{ url('/') }}">
+
+B) <body ...> sətrini belə dəyiş:
+<body class="@yield('bodyclass')" data-auth="{{ auth()->check() ? 1 : 0 }}">
+
+C) <nav id="menu"> içində, "Təsadüfi kitab" linkindən sonra:
+            <a href="{{ route('clubs.index') }}" class="{{ request()->routeIs('clubs.*') ? 'on' : '' }}">Klublar</a>
+            <a href="{{ route('together') }}" class="{{ request()->routeIs('together', 'leaders') ? 'on' : '' }}">Birgə oxu</a>
+
+D) app.js sətrindən sonra:
+    <script src="{{ asset('js/birge.js') }}"></script>

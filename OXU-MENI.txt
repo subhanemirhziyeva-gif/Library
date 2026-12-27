@@ -1,0 +1,12 @@
+YENILENME 2 (hamisi bir yerde: sekiller + yeni sriftler + admin sekil linki)
+
+1) Bu qovluqdaki 4 papki (app, database, public, resources) layihenin uzerine surukle -> "Replace" sec.
+   (Layihe qovluğu = icinde "artisan" faylı olan qovluq)
+2) Terminalda layihe qovluğunda:
+      php artisan db:seed
+      php artisan serve
+3) Brauzerde Ctrl + F5 bas.
+
+Sekiller gorunmursa yoxla: brauzerde bunu ac
+      http://127.0.0.1:8000/images/covers/kimyager.png
+Sekil acilirsa her sey duzgundur; acilmirsa "public\images\covers" qovluğu layihenin icinde yoxdur.

@@ -1,0 +1,26 @@
+1) routes/web.php: yuxarıda use sətirlərinə əlavə et:
+
+use App\Http\Controllers\ClubController;
+use App\Http\Controllers\ReadingController;
+
+2) routes/web.php: faylın sonuna (admin qrupundan sonra) əlavə et:
+
+// ---- İcma: birgə oxu, liderlər, kitab klubları ----
+Route::get('/birge-oxu', [ReadingController::class, 'index'])->name('together');
+Route::get('/liderler', [ReadingController::class, 'leaders'])->name('leaders');
+Route::get('/oxu/say', [ReadingController::class, 'live'])->name('reading.live');
+Route::get('/klublar', [ClubController::class, 'index'])->name('clubs.index');
+Route::get('/klublar/{club}', [ClubController::class, 'show'])->name('clubs.show')->whereNumber('club');
+
+Route::middleware('auth')->group(function () {
+    Route::post('/oxu/basla', [ReadingController::class, 'start'])->name('reading.start');
+    Route::post('/oxu/bitir', [ReadingController::class, 'stop'])->name('reading.stop');
+
+    Route::get('/klublar/yeni', [ClubController::class, 'create'])->name('clubs.create');
+    Route::post('/klublar', [ClubController::class, 'store'])->name('clubs.store');
+    Route::post('/klublar/{club}/qosul', [ClubController::class, 'join'])->name('clubs.join')->whereNumber('club');
+    Route::post('/klublar/{club}/cix', [ClubController::class, 'leave'])->name('clubs.leave')->whereNumber('club');
+    Route::delete('/klublar/{club}', [ClubController::class, 'destroy'])->name('clubs.destroy')->whereNumber('club');
+    Route::post('/klublar/{club}/mesaj', [ClubController::class, 'message'])->name('clubs.messages.store')->whereNumber('club')->middleware('throttle:10,1');
+    Route::delete('/klublar/{club}/mesaj/{message}', [ClubController::class, 'deleteMessage'])->name('clubs.messages.delete')->whereNumber(['club', 'message']);
+});
